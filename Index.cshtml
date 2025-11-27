@@ -1,0 +1,45 @@
+﻿@model IEnumerable<DataAccess.Models.Voter>
+
+@{
+    ViewData["Title"] = "Voter List";
+}
+
+<h2>Voter List</h2>
+
+<p>
+    <a asp-controller="Voters" asp-action="Create" class="btn btn-success">Add New Voter</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>VoterId</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Age</th>
+            <th>City</th>
+            <th>Mobile</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.VoterId</td>
+                <td>@v.VoterName</td>
+                <td>@v.Gender</td>
+                <td>@v.Age</td>
+                <td>@v.City</td>
+                <td>@v.MobileNumber</td>
+                <td>@v.EmailId</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@v.VoterId" class="btn btn-sm" style="color:blue"><u>Edit</u></a> |
+                    <a asp-action="Details" asp-route-id="@v.VoterId" class="btn btn-sm" style="color:blue"><u>Details</u></a> |
+                    <a asp-action="Delete" asp-route-id="@v.VoterId" class="btn btn-sm" style="color:blue"><u>Delete</u></a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

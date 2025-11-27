@@ -1,0 +1,12 @@
+﻿@{
+    ViewBag.Title = "Search Voter";
+}
+
+<h2>Search Voter</h2>
+
+<form asp-action="Search" method="post">
+    <div class="form-group">
+        <input type="text" name="searchTerm" class="form-control" placeholder="Enter voter name" />
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Search</button>
+</form>

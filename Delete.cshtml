@@ -1,0 +1,34 @@
+﻿@model DataAccess.Models.Voter
+
+<h2>Delete Voter</h2>
+
+<div class="container border p-4 rounded shadow-sm">
+    <dl class="row">
+        <dt class="col-sm-2">Voter Name</dt>
+        <dd class="col-sm-10">@Model.VoterName</dd>
+
+        <dt class="col-sm-2">Gender</dt>
+        <dd class="col-sm-10">@Model.Gender</dd>
+
+        <dt class="col-sm-2">Age</dt>
+        <dd class="col-sm-10">@Model.Age</dd>
+
+        <dt class="col-sm-2">Mobile Number</dt>
+        <dd class="col-sm-10">@Model.MobileNumber</dd>
+
+        <dt class="col-sm-2">Date of Birth</dt>
+        <dd class="col-sm-10">@Model.Dob.ToShortDateString()</dd>
+
+        <dt class="col-sm-2">Email</dt>
+        <dd class="col-sm-10">@Model.EmailId</dd>
+
+        <dt class="col-sm-2">City</dt>
+        <dd class="col-sm-10">@Model.City</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="VoterId" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn" style="color:blue"><u>Back to List</u></a>
+    </form>
+</div>
